@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: "Boon"
+  given-names: "Ari John"
+  role: main-author
+- family-names: "Quesada"
+  given-names: "Nicolás"
+  orcid: "https://orcid.org/0000-0002-0175-1688"
+title: "CatTelecorrection"
+version: 0.0.1
+doi:
+date-released: 2026-03-20
+url: "https://github.com/polyquantique/CatTelecorrection"

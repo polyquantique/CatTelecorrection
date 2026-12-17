@@ -4,7 +4,7 @@
 
 A set of functions for calculating the probabilities of photon number measurements $(n,m)$ on an optical teleportation circuit and the associated transformations for an input $L^{th}$-order $R_Z$ cat state subject to arbitrary loss.
 
-The software behind ["Generalised All-Optical Cat Telecorrection"](https://arxiv.org/abs/2603.03263); see `manuscript_data.py` and `manuscript_figures.ipynb` to recreate the figures of said manuscript.
+The software behind ["Generalised All-Optical Cat Telecorrection"](https://iopscience.iop.org/article/10.1088/1367-2630/ae98a7); see `manuscript_data.py` and `manuscript_figures.ipynb` to recreate the figures of said manuscript.
 
 ## Schematic of cat simulation
 

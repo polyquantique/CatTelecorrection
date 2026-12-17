@@ -1,5 +1,7 @@
 """
-generate all data used in https://arxiv.org/abs/2603.03263
+generate all data used in "Generalised all-optical cat correction"
+https://arxiv.org/abs/2603.03263
+https://iopscience.iop.org/article/10.1088/1367-2630/ae98a7
 """
 
 import numpy as np
@@ -105,6 +107,9 @@ save_wrapper("target_scan", target_scan, export)
 """
 perfect deformation correction
 """
+L_ = (1, 2, 3)
+tolerance = 15
+
 alpha_opt = (2.5, 3.7, 5.1)
 alpha_points = 6
 
@@ -113,30 +118,32 @@ N = 10
 total_transmissions = 1000
 seed = 1
 
+    
 shape_tuple = (len(L_), alpha_points)
 
 
 deformation_stats = np.zeros((*shape_tuple, 3), dtype=float)
 
 total_failure = np.zeros(shape_tuple, dtype=int)
-f_diff_mean_nofail = np.zeros(shape_tuple, dtype=float)
-f_diff_opt = np.zeros(shape_tuple, dtype=float)
+
+f_pc_avg = np.zeros(shape_tuple, dtype=float)
+f_dc_avg = np.zeros(shape_tuple, dtype=float)
 
 for l, L in enumerate(L_):
 
     alpha_opt_frac = np.linspace(alpha_opt[l] / 2, alpha_opt[l], alpha_points)
-    total_failure[l], f_diff_mean_nofail[l], f_diff_opt[l] = deformation_correction_stats(
+    print(alpha_opt_frac)
+    total_failure[l], f_pc_avg[l], f_dc_avg[l] = deformation_correction_stats(
         *deformation_correction_scan(
             L, alpha_opt_frac, [Gamma], N, total_transmissions, tolerance, seed
         )
     )
 
-deformation_stats[:, :, 0] = f_diff_mean_nofail
-deformation_stats[:, :, 1] = f_diff_opt
+deformation_stats[:, :, 0] = f_pc_avg
+deformation_stats[:, :, 1] = f_dc_avg
 deformation_stats[:, :, 2] = total_failure / (6 * total_transmissions)
 
 save_wrapper("deformation_stats", deformation_stats, export)
-
 
 """
 outcome probabilities with bias

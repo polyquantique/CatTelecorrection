@@ -18,7 +18,7 @@ def normalisation_constants(L, alpha):
     arg = [1j * j * np.pi / (L + 1) for j in range(2 * (L + 1))]
     signs = np.array([1, -1] * (L + 1))
 
-    overlaps = np.exp(abs(alpha) ** 2 * (np.sinh(arg) - 0.5 * np.abs(1 - np.exp(arg)) ** 2))
+    overlaps = np.exp(abs(alpha) ** 2 * (np.exp(arg) - 1))
 
     N0 = (2 * (L + 1)) * np.sum(overlaps)
     N1 = (2 * (L + 1)) * np.sum(signs * overlaps)
@@ -191,3 +191,45 @@ def cat_lossy_discrete(density_matrix, L=1, l_max=0, alpha=2.5, Gamma=0, cutoff=
 
     # summing over indices for J, JJ, j, jj, leaving cat in Fock space density matrix
     return np.sum(np.array(cat_lossy), axis=(1, 2, 3, 4))
+
+"""
+functions for R_X basis
+"""
+
+def Rx_norm(L, alpha):
+    '''
+    calculates the codeword normalisation in the Rx cat basis
+    uses coherent state overlap from Gerry & Knight, eqn. (3.61)
+    
+    Args:
+        NRx (int): code order
+        alpha (float): coherent state amplitude
+    Returns:
+        (float): codeword norm, N = <0|0>
+    '''
+    
+    norm = np.fromfunction(lambda j,k:
+                           np.exp(abs(alpha)**2 *
+                                  (np.exp(1j*np.pi*2*(k - j)/(L+1)) - 1)),
+                           (L+1,L+1))
+    
+    return np.sum(norm, axis=(0,1))
+
+def Rx_codeword_overlap(L, alpha, norm=1):
+    '''
+    calculates the codeword overlap in the Rx cat basis
+    uses coherent state overlap from Gerry & Knight, eqn. (3.61)
+    
+    Args:
+        NRx (int): code order
+        alpha (float): coherent state amplitude
+    Returns:
+        (float): codeword overlap, Q = <1|0>
+    '''
+    
+    overlap = np.fromfunction(lambda m,mm:
+                              np.exp(abs(alpha)**2 *
+                                     (np.exp(1j*np.pi*(2*m - 2*mm + 1)/(L+1)) - 1)),
+                              (L+1,L+1))
+    
+    return np.sum(overlap, axis=(0,1))/norm

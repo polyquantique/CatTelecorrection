@@ -248,21 +248,12 @@ def deformation_correction_stats(selections, deformations, f_PC, f_DC):
     total_success_dm = np.sum(map_success, axis=3)
     total_failure_dm = np.abs(total_success_dm - total_transmissions)
     total_failure = np.sum(total_failure_dm, axis=2)
-
-    fidelity_diff = f_DC - f_PC
-    fidelity_diff_nofail = fidelity_diff * map_success
-
-    # fidelity difference when not including failure cases
-    fidelity_diff_mean_nofail = np.average(
-        fidelity_diff_nofail, axis=(2, 3), weights=map_success
-    ).real
-
-    f_pc_opt = np.average(f_PC, axis=(1, 2, 3), weights=map_success)[-1].real
+    
+    #averages across success cases
+    f_pc_avg = np.average(f_PC, axis=(1, 2, 3), weights=map_success).real
     f_dc_avg = np.average(f_DC, axis=(1, 2, 3), weights=map_success).real
 
-    f_diff_opt = f_dc_avg - f_pc_opt
-
-    return total_failure[:, 0], fidelity_diff_mean_nofail[:, 0], f_diff_opt
+    return total_failure[:, 0], f_pc_avg, f_dc_avg
 
 
 """
